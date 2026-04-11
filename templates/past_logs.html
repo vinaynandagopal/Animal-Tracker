@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historical Logs | Animal Tracker</title>
+    <link rel="stylesheet" href="/static/index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-title">
+                <div style="display: flex; align-items: center; gap: 0.8rem;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                    <h1>HISTORICAL LOGS</h1>
+                </div>
+                <span class="role-badge">{{ role }}</span>
+            </div>
+            <div class="header-actions">
+                <a href="/" class="btn btn-secondary" style="text-decoration: none; display: flex; align-items: center; gap: 0.5rem;">
+                    &#8592; BACK TO LIVE TRACKER
+                </a>
+            </div>
+        </header>
+
+        <main>
+            <div class="restricted-container" style="max-width: 1000px; text-align: left;">
+                <h2>Database Records</h2>
+                {% if logs %}
+                <table style="width: 100%; border-collapse: collapse; margin-top: 20px; color: #c9d1d9; font-size: 0.95rem;">
+                    <thead style="background: rgba(48, 54, 61, 0.5); border-bottom: 1px solid #30363d;">
+                        <tr>
+                            <th style="padding: 12px; text-align: left;">Time</th>
+                            <th style="padding: 12px; text-align: left;">Animal</th>
+                            <th style="padding: 12px; text-align: left;">Confidence</th>
+                            <th style="padding: 12px; text-align: left;">Geotag</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for log in logs %}
+                        <tr style="border-bottom: 1px solid #30363d;">
+                            <td style="padding: 12px; color: #8b949e;">{{ log.detected_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                            <td style="padding: 12px; text-transform: capitalize; color: #e6edf3;">{{ log.animal_name }}</td>
+                            <td style="padding: 12px;">{{ "%.1f"|format(log.confidence) }}%</td>
+                            <td style="padding: 12px;">
+                                {% if log.latitude and log.longitude %}
+                                <a href="https://www.google.com/maps?q={{ log.latitude }},{{ log.longitude }}" target="_blank" style="color: #4CAF50; text-decoration: none;" title="View on Map">
+                                    📍 {{ log.latitude }}, {{ log.longitude }}
+                                </a>
+                                {% else %}
+                                    <span style="color: #484f58;">N/A</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <p style="color: #8b949e; margin-top: 10px;">No historical detections found in the database.</p>
+                {% endif %}
+            </div>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal Tracker Dashboard</title>
+    <link rel="stylesheet" href="/static/index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-title">
+                <div style="display: flex; align-items: center; gap: 0.8rem;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2v4M12 18v4M4 12H2M22 12h-2M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/>
+                    </svg>
+                    <h1>WILDLIFE TRACKER</h1>
+                </div>
+                <span class="role-badge">{{ role }}</span>
+            </div>
+            <div class="header-actions">
+                {% if role == 'System Administrator' %}
+                <button id="startBtn" class="btn btn-primary">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                    START
+                </button>
+                <button id="stopBtn" class="btn btn-danger" disabled>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect></svg>
+                    STOP
+                </button>
+                <button id="clearBtn" class="btn btn-secondary">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6"></path></svg>
+                    CLEAR
+                </button>
+                {% endif %}
+                {% if role in ['System Administrator', 'Forest Department Officer', 'Wildlife Researcher'] %}
+                <a href="/past_logs" class="btn btn-primary" style="text-decoration: none; display: flex; align-items: center; gap: 0.5rem; background: #2c974b;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    PAST LOGS
+                </a>
+                {% endif %}
+                <div class="status-indicator stopped" id="statusIndicator">
+                    <span id="statusDot" class="blinking-dot stopped"></span> <span id="statusText">Tracker Stopped</span>
+                </div>
+                <a href="/logout" class="btn btn-logout" style="text-decoration: none; padding: 0.5rem 0.8rem; background: transparent; color: #8b949e; border-radius: 4px; border: 1px solid #444; display: flex; align-items: center; gap: 0.5rem;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                </a>
+            </div>
+        </header>
+
+        <main>
+            {% if role in ['System Administrator', 'Forest Department Officer', 'Wildlife Researcher'] %}
+            <div class="logs-container" id="logsContainer">
+                <div class="log-entry" style="text-align:center; color: #8b949e; border-left: none; background: transparent;">
+                    Awaiting detections...
+                </div>
+            </div>
+            {% else %}
+            <div class="restricted-container">
+                <h2>No Data Access</h2>
+                <p style="color: #8b949e; margin-top: 10px;">Your current role (<b>{{ role }}</b>) is not authorized to view raw detection logs. You only have permission to view active tracker status via the API.</p>
+            </div>
+            {% endif %}
+        </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

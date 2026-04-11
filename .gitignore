@@ -1,0 +1,24 @@
+# Environments
+.env
+.venv/
+env/
+venv/
+ENV/
+
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Large models
+*.pt
+
+# Database and logs
+*.sqlite
+*.db
+*.log
+
+# Project specific
+runs/
+animal_tracker_runnable/
